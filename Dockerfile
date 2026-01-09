@@ -2,7 +2,7 @@ FROM ubuntu:latest
 
 WORKDIR /app
 
-COPY main.sh /app/main.sh
+COPY app/main.sh /app/main.sh
 
 # Install dependencies + convert line endings + give execute permission
 RUN apt-get update && \
