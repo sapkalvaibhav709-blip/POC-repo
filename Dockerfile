@@ -1,22 +1,14 @@
-FROM ubuntu:22.04
+FROM ubuntu:latest
 
-# Install basic packages
-RUN apt-get update && apt-get install -y dos2unix
-RUN dos2unix /app/main.sh
-    curl \
-    wget \
-    nano \
-    iputils-ping \
-    && rm -rf /var/lib/apt/lists/*
-
-# Set working directory
 WORKDIR /app
 
-# Copy application files
-COPY app/main.sh /app/main.sh
+COPY main.sh /app/main.sh
 
-# Make your script executable
-RUN chmod +x /app/main.sh
+# Install dependencies + convert line endings + give execute permission
+RUN apt-get update && \
+    apt-get install -y dos2unix curl wget nano iputils-ping && \
+    dos2unix /app/main.sh && \
+    chmod +x /app/main.sh && \
+    rm -rf /var/lib/apt/lists/*
 
-# Default command
 CMD ["/app/main.sh"]
