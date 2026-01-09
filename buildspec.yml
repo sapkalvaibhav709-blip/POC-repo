@@ -1,25 +1,29 @@
 version: 0.2
 
+env:
+  variables:
+    IMAGE_NAME: "poc-repo"
+
 phases:
   pre_build:
     commands:
-      - echo Logging in to Amazon ECR...
+      - echo Logging into ECR...
       - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 516060755778.dkr.ecr.us-east-1.amazonaws.com
+      - 516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo=516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo
 
   build:
     commands:
-      - echo Build started on `date`
-      - echo Building the Docker image...
-      - docker build -t poc-repo-ubuntu_app .
-      - docker tag poc-repo-ubuntu_app:latest 516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo-ubuntu_app:latest
+      - echo Building Docker image...
+      - docker build -t poc-repo .
+      - docker tag poc-repo:latest 516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo:latest
 
   post_build:
     commands:
-      - echo Build completed on `date`
-      - docker push 516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo-ubuntu_app:latest
-      - echo Writing image definitions file...
-      - printf '{"ImageURI":"%s"}' 516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo-ubuntu_app:latest > imageDetail.json
+      - echo Pushing Docker image...
+      - docker push 516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo:latest
+      - echo Writing imagedefinitions.json...
+      - printf '[{"name":"poc-repo","516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo:latest":"%s"}]' 516060755778.dkr.ecr.us-east-1.amazonaws.com/poc-repo:latest > imagedefinitions.json
 
 artifacts:
   files:
-    - imageDetail.json
+    - imagedefinitions.json
