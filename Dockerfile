@@ -1,7 +1,8 @@
 FROM ubuntu:22.04
 
 # Install basic packages
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y dos2unix
+RUN dos2unix /app/main.sh
     curl \
     wget \
     nano \
